@@ -3,12 +3,13 @@
     <channel>
         <title>ContainerGUI</title>
         <item>
-            <title>0.20.0</title>
-            <pubDate>Mon, 09 Nov 2026 13:09:58 +0100</pubDate>
-            <sparkle:version>22</sparkle:version>
-            <sparkle:shortVersionString>0.20.0</sparkle:shortVersionString>
+            <title>0.21.0</title>
+            <pubDate>Wed, 23 Dec 2026 14:08:20 +0100</pubDate>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>0.21.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/sembsa/ContainerDesktop/releases/latest/download/ContainerDesktop.dmg" length="24752640" type="application/octet-stream" sparkle:edSignature="b1hXWHl422o8LdWkpOm+L0zq55iMPq45DWEc0IRVoYepI/umdqofl8MOKA9dr3MqYQLJwqDa9BejOgkYsm4ODg=="/>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/sembsa/ContainerDesktop/releases/latest/download/ContainerDesktop.dmg" length="14483968" type="application/octet-stream" sparkle:edSignature="EIgoFDKCoxeab6Omqz5PdT838vTGXWy6bXZYUrswrKtCO6OmBkQShd/feesK+dBlQ67Ji4BE2W+6q/o3xBE6Dg=="/>
         </item>
     </channel>
 </rss>
