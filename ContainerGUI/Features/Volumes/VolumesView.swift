@@ -43,9 +43,16 @@ struct VolumesView: View {
                 )
             } else {
                 Table(store.items, selection: $selection) {
-                    TableColumn("Nazwa") { Text($0.name).fontWeight(.medium) }
+                    TableColumn("Nazwa") { volume in
+                        HStack(spacing: 6) {
+                            Text(volume.name).fontWeight(.medium)
+                            if store.disks[volume.id]?.hasJournal == false { noJournalBadge }
+                        }
+                    }
+                    .width(min: 200)
                     TableColumn("Format") { Text($0.configuration.format ?? "—").foregroundStyle(.secondary) }
-                    TableColumn("Rozmiar") { Text(Format.bytes($0.configuration.sizeInBytes)) }
+                    TableColumn("Zajęte") { Text(Format.bytes(store.disks[$0.id]?.usedBytes)) }
+                    TableColumn("Limit") { Text(Format.bytes($0.configuration.sizeInBytes)).foregroundStyle(.secondary) }
                     TableColumn("Źródło") { Text($0.configuration.source ?? "—").foregroundStyle(.secondary) }
                 }
                 .contextMenu(forSelectionType: VolumeInfo.ID.self) { ids in
@@ -97,6 +104,16 @@ struct VolumesView: View {
             case .prune: Text("Usunięte zostaną wszystkie nieużywane wolumeny.")
             }
         }
+    }
+
+    private var noJournalBadge: some View {
+        Text("bez journalingu")
+            .font(.caption2.weight(.medium))
+            .fixedSize()
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, Padding.chip).padding(.vertical, 1)
+            .background(.quaternary, in: Capsule())
+            .help(String(localized: "Ten wolumen nie ma dziennika ext4, więc nagłe wyłączenie może uszkodzić jego system plików. Container 1.8 i nowsze domyślnie dodają dziennik do nowych wolumenów."))
     }
 
     private var confirmationTitle: String {

@@ -103,7 +103,7 @@ struct KubernetesView: View {
 
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Image(systemName: "helm")
+                Image(systemName: AppModel.Section.kubernetes.symbol)
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 26, height: 26)
@@ -222,7 +222,7 @@ struct KubernetesView: View {
 
     private var emptyState: some View {
         EmptyStateView(
-            symbol: "helm",
+            symbol: AppModel.Section.kubernetes.symbol,
             title: String(localized: "Brak klastrów Kubernetes"),
             message: String(localized: "Utwórz lokalny klaster, aby uruchamiać w nim obciążenia i wdrożenia Helm. Pierwsze uruchomienie pobiera obraz węzła (ok. 850 MB) i trwa ok. 1–2 minuty."),
             actionTitle: String(localized: "Utwórz klaster…"),

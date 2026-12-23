@@ -317,7 +317,8 @@ struct InstallChartSheet: View {
                 .labelsHidden()
                 .toggleStyle(.switch)
                 .controlSize(.mini)
-        case .number, .string where !field.enumValues.isEmpty:
+        // `where` binds to one pattern only, so each needs its own.
+        case .number where !field.enumValues.isEmpty, .string where !field.enumValues.isEmpty:
             Picker("", selection: textBinding(field)) {
                 if field.defaultValue.isEmpty { Text("—").tag("") }
                 ForEach(field.enumValues, id: \.self) { Text($0).tag($0) }

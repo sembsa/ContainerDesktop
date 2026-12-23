@@ -23,6 +23,7 @@ struct MenuBarContainerRow: View {
     let cpuPercent: Double?
     let memoryUsedBytes: Int64?
     let history: UsageHistory?
+    let isPending: Bool
     let onStop: () -> Void
 
     private var accent: Color { ProjectAccent.color(for: container.composeProject) }
@@ -65,16 +66,20 @@ struct MenuBarContainerRow: View {
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
 
-                    Button(action: onStop) {
-                        Image(systemName: "stop.circle.fill")
-                            .symbolRenderingMode(.hierarchical)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
+                    if isPending {
+                        ProgressView().controlSize(.mini)
+                    } else {
+                        Button(action: onStop) {
+                            Image(systemName: "stop.circle.fill")
+                                .symbolRenderingMode(.hierarchical)
+                                .font(.body)
+                                .foregroundStyle(.secondary)
+                        }
+                        // `.borderless` still draws a bezel here, which renders as a
+                        // grey box with no visible glyph.
+                        .buttonStyle(.plain)
+                        .iconHelp(String(localized: "Zatrzymaj kontener"))
                     }
-                    // `.borderless` still draws a bezel here, which renders as a
-                    // grey box with no visible glyph.
-                    .buttonStyle(.plain)
-                    .help(String(localized: "Zatrzymaj kontener"))
                 }
             }
         }

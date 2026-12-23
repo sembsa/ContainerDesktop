@@ -353,7 +353,7 @@ struct VirtualMachinesEmptyState: View {
                 VStack(spacing: 8) {
                     HStack(spacing: 8) {
                         Text("Wirtualne maszyny").font(.title2.weight(.semibold))
-                        Text("Nowość")
+                        Text("Beta")
                             .font(.caption2.weight(.bold))
                             .padding(.horizontal, 6).padding(.vertical, 2)
                             .background(tint.opacity(0.2), in: Capsule())
@@ -395,6 +395,7 @@ struct VirtualMachinesEmptyState: View {
             .padding(40)
             .frame(maxWidth: .infinity)
         }
+        .defaultScrollAnchor(.center, for: .alignment)
     }
 
     private func feature(_ symbol: String, _ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {

@@ -21,6 +21,8 @@ final class ClusterLiveTests: XCTestCase {
     }
 
     override func tearDown() async throws {
+        // Runs even after setUp skipped, and must not touch a parallel live run.
+        guard ProcessInfo.processInfo.environment["CD_LIVE"] == "1" else { return }
         _ = try? await cli.run([K8sCommands.plugin(), "delete", "--name", clusterName], timeout: .seconds(300))
         unsetenv("KUBECONFIG")
         try? FileManager.default.removeItem(at: scratch)
@@ -46,19 +48,28 @@ final class ClusterLiveTests: XCTestCase {
         )
         try await cli.run(create, timeout: .seconds(900))
 
-        // The list the Kubernetes section parses: one cluster, two nodes.
-        let table = try await cli.run([K8sCommands.plugin(), "list"])
+        // The list the Kubernetes section parses (per node since 1.7): one cluster, two nodes.
+        let table = try await cli.run([K8sCommands.plugin(), "list", "--nodes"])
         let cluster = try XCTUnwrap(K8sCluster.group(K8sListParser.parse(table)).first { $0.name == clusterName }, table)
         XCTAssertEqual(cluster.nodes.count, 2, table)
         XCTAssertTrue(cluster.nodes.contains { $0.role.contains("worker") }, table)
 
-        // Both node containers carry the renamed label, and the Containers
-        // list's filter hides them — a control plane must not be deletable there.
+        // The Containers list must not offer a control plane for deletion. Newer
+        // CLIs leave the nodes out of `ls` themselves; older ones list them and
+        // the label filter hides them. Either way nothing may remain.
         let containers = try await cli.json(["ls", "-a"], as: [ContainerInfo].self)
-        let nodes = containers.filter {
-            K8sCommands.nodeLabelValues.contains($0.configuration.labels?["com.apple.container.plugin"] ?? "")
+        let visible = containers.filter {
+            !K8sCommands.nodeLabelValues.contains($0.configuration.labels?["com.apple.container.plugin"] ?? "")
+                && $0.id.hasPrefix(clusterName)
         }
-        XCTAssertEqual(nodes.count, 2, "node containers by label")
+        XCTAssertEqual(visible.map(\.id), [], "cluster nodes visible in the Containers list")
+
+        // The MCP server refuses to touch nodes by the label `inspect` reports.
+        for node in cluster.nodes {
+            let inspected = try await cli.json(["inspect", node.name], as: [ContainerInfo].self, appendFormat: false)
+            let label = inspected.first?.configuration.labels?["com.apple.container.plugin"] ?? "none"
+            XCTAssertTrue(K8sCommands.nodeLabelValues.contains(label), "\(node.name): \(label)")
+        }
 
         // The per-cluster kubeconfig the app writes for helm reaches both nodes.
         let path = scratch.appendingPathComponent("app").path

@@ -138,6 +138,7 @@ struct SystemView: View {
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .toggleStyle(.switch)
                 .disabled(store.autostart == .foreign)
@@ -161,6 +162,7 @@ struct SystemView: View {
                                 .foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .toggleStyle(.switch)
                     .disabled(store.containerAutostart == .foreign)
@@ -319,7 +321,7 @@ struct SystemView: View {
             title: String(localized: "Builder obrazów"),
             headerIcon: "hammer.fill",
             headerTint: .purple,
-            dotColor: store.builderRunning ? .green : .red,
+            dotColor: store.builderRunning ? .green : .gray,
             statusText: store.builderRunning ? String(localized: "Działa") : String(localized: "Nieaktywny"),
             caption: String(localized: "Pomocnicza maszyna wirtualna (BuildKit) używana przez \u{201E}Buduj obraz\u{201D}. Startuje automatycznie przy pierwszym budowaniu \u{2014} nie musisz jej w\u{142}\u{105}cza\u{107} r\u{119}cznie. Zatrzymaj lub usu\u{144}, by zwolni\u{107} zasoby."),
             busy: store.isBusy

@@ -13,7 +13,6 @@
 "Zatrzymaj" = "停止";
 "Uruchom" = "启动";
 "Działające kontenery: %lld" = "运行中的容器：%lld";
-"Otwórz okno główne" = "打开主窗口";
 "Odśwież" = "刷新";
 "Zakończ" = "退出";
 "Usługa działa" = "服务运行中";
@@ -243,7 +242,6 @@
 "Usunąć nieużywane obrazy?" = "删除未使用的镜像？";
 "Usuń nieużywane" = "删除未使用的";
 "Obraz %@ zostanie usunięty." = "镜像 %@ 将被删除。";
-"Usunięte zostaną wszystkie nieużywane obrazy." = "所有未使用的镜像都将被删除。";
 
 /* Features/Images/ImageDetailSheet.swift */
 "Szczegóły obrazu…" = "镜像详情…";
@@ -420,7 +418,6 @@
 /* Terminal/EmbeddedTerminalView.swift — key “Nie znaleziono narzędzia container” shared with OnboardingView */
 
 /* App/MenuBarContent.swift — extended menu */
-"Przejdź do" = "前往";
 "Ustawienia…" = "设置…";
 "Zatrzymaj wszystkie" = "全部停止";
 "Zatrzymaj kontener" = "停止容器";
@@ -1042,7 +1039,6 @@
 "Najpierw zatrzymaj maszynę." = "请先停止虚拟机。";
 "Agent gościa nie odpowiada." = "客户机代理无响应。";
 "Wirtualne maszyny" = "虚拟机";
-"Nowość" = "新功能";
 "Sklonuj maszynę" = "克隆虚拟机";
 "Sklonuj" = "克隆";
 "Klon dostaje cienki dysk nałożony na dysk maszyny „%@” — powstaje w sekundę i zajmuje tylko to, co zmieni. Oryginał staje się jego bazą i nie da się go już uruchomić." = "克隆会获得一个叠加在“%@”磁盘之上的精简磁盘——一秒即可创建,只占用其更改的部分。原虚拟机将成为它的基础,之后无法再启动。";
@@ -1191,3 +1187,26 @@
 "Claude Code i inni agenci mogą sterować aplikacją — kontenerami, obrazami, siecią — oraz maszynami, na które pozwolisz. Ustawienia → Agenci AI." = "Claude Code 等代理可以操作本应用 — 容器、镜像、网络 — 以及你允许的虚拟机。设置 → AI 代理。";
 "Ustawienia w zakładkach" = "标签式设置";
 "Ustawienia urosły, więc dostały zakładki." = "设置项变多了，所以改成了标签页。";
+
+/* 0.21.0 */
+"Usuń obrazy bez tagu" = "删除无标签镜像";
+"Usuń wszystkie nieużywane" = "删除所有未使用的镜像";
+"Obrazy bez tagu to pozostałości po ponownym budowaniu. „Wszystkie nieużywane” usuwa każdy obraz, z którego nie korzysta żaden kontener — także migawki kontenerów." = "无标签镜像是重新构建后的残留。“删除所有未使用的镜像”会删除没有任何容器使用的所有镜像，包括容器快照。";
+"Zajęte" = "已用";
+"Limit" = "上限";
+"bez journalingu" = "无日志";
+"Ten wolumen nie ma dziennika ext4, więc nagłe wyłączenie może uszkodzić jego system plików. Container 1.8 i nowsze domyślnie dodają dziennik do nowych wolumenów." = "此卷没有 ext4 日志，突然关机可能会损坏其文件系统。Container 1.8 及更高版本默认会为新卷添加日志。";
+"Zatrzymaj wszystkie kontenery" = "停止所有容器";
+"Zatrzymaj usługę" = "停止服务";
+"Zatrzymane (%lld)" = "已停止 (%lld)";
+"Otwórz okno" = "打开窗口";
+
+/* What's new in 0.21.0 */
+"Nowy widget w pasku menu" = "全新菜单栏弹窗";
+"Zużycie CPU i RAM, działające i zatrzymane kontenery oraz uruchomione maszyny wirtualne w jednym miejscu. Zatrzymany kontener uruchomisz stąd jednym kliknięciem, a okienko chowa się, gdy klikniesz poza nim." = "在一处查看 CPU 和内存用量、运行中和已停止的容器以及运行中的虚拟机。一键即可启动已停止的容器；点击弹窗外部时它会自动关闭。";
+"Zgodność z container 1.8" = "兼容 container 1.8";
+"Sprawdzone z container 1.8: budowanie obrazów, Compose, migawki, maszyny i klastry Kubernetes. Pliki kubeconfig klastrów może teraz czytać tylko Twoje konto." = "已在 container 1.8 上验证：镜像构建、Compose、快照、机器和 Kubernetes 集群。集群的 kubeconfig 文件现在仅你的账户可读取。";
+"Wolumeny: zajęte miejsce i dziennik" = "卷：已用空间与日志";
+"Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie." = "列表会显示卷实际占用的磁盘空间及其上限，并标记没有 ext4 日志的旧卷，这类卷更难承受突然断电。";
+"Dwa sposoby czyszczenia obrazów" = "两种镜像清理方式";
+"Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym." = "可以只删除无标签的镜像，也可以删除所有未使用的镜像。后者还会删除容器快照，并会事先提醒。";

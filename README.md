@@ -74,7 +74,7 @@ Logs with severity colouring, and a full terminal inside the container:
 
 ### Designed for macOS 26
 - Liquid Glass accents, colorful System Settings-style sidebar, transition states everywhere (“Stopping… (stopping containers)”), informative empty states and (i) explainers across the app
-- **Menu bar extra**: service status, running containers with one-click stop, “stop all”, jump to any section
+- **Menu bar extra**: service status, CPU and memory use, running containers with one-click stop, stopped ones with one-click start, running virtual machines, “stop all”
 - Localized in **English, Polish and Simplified Chinese (简体中文)** — follows the system language, with an in-app language switch in Settings (System / English / 中文 / Polski). Systems set to any other language default to **English**.
 - **Automatic updates** via [Sparkle](https://sparkle-project.org): *Check for Updates…* in both the app and menu-bar menus, with an EdDSA-signed appcast served from GitHub Pages
 

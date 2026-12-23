@@ -37,6 +37,31 @@ enum WhatsNew {
 
     static let all: [Entry] = [
         Entry(
+            version: "0.21.0",
+            items: [
+                Item(
+                    symbol: "menubar.rectangle",
+                    title: String(localized: "Nowy widget w pasku menu"),
+                    detail: String(localized: "Zużycie CPU i RAM, działające i zatrzymane kontenery oraz uruchomione maszyny wirtualne w jednym miejscu. Zatrzymany kontener uruchomisz stąd jednym kliknięciem, a okienko chowa się, gdy klikniesz poza nim.")
+                ),
+                Item(
+                    symbol: "checkmark.seal",
+                    title: String(localized: "Zgodność z container 1.8"),
+                    detail: String(localized: "Sprawdzone z container 1.8: budowanie obrazów, Compose, migawki, maszyny i klastry Kubernetes. Pliki kubeconfig klastrów może teraz czytać tylko Twoje konto.")
+                ),
+                Item(
+                    symbol: "externaldrive",
+                    title: String(localized: "Wolumeny: zajęte miejsce i dziennik"),
+                    detail: String(localized: "Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie.")
+                ),
+                Item(
+                    symbol: "photo.stack",
+                    title: String(localized: "Dwa sposoby czyszczenia obrazów"),
+                    detail: String(localized: "Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym.")
+                ),
+            ]
+        ),
+        Entry(
             version: "0.20.0",
             items: [
                 Item(

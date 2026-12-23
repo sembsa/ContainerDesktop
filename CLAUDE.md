@@ -201,6 +201,20 @@ edits the user's kubeconfig.
 `CD_LIVE=1`: `TEST_RUNNER_CD_LIVE=1 xcodebuild test … -only-testing:ContainerGUITests/ClusterLiveTests`.
 The cluster test sets `KUBECONFIG` to a temp file for exactly the reason above.
 
+## Container 1.8: journals, hidden nodes, and the popover
+
+- **`ls -a` leaves cluster nodes out now**, but `stats` still reports them and
+  `inspect` still carries the label. Filter by `items` before summing `stats`.
+- **New volumes get an ext4 journal, old ones never do** — it is fixed at
+  creation and `volume ls` does not report it, so `VolumeDisk` reads the
+  superblock. `sizeInBytes` is the sparse image's capacity, not its usage.
+- **A `MenuBarExtra` window does not close when another window takes focus.**
+  `MenuBarContent` calls `dismiss()` when `appearsActive` turns false; opening a
+  `Menu` does not trigger that. Do not present a dialog in the popover: it takes
+  key status, so expect the popover to close under it.
+- **`tearDown` runs after a skipped `setUp`**, so live tests guard it with
+  `CD_LIVE` too; unguarded, a unit run deleted a parallel live run's network.
+
 ## Release notes in the app
 
 `WhatsNew` holds one entry per version; the sheet shows once the first time a
