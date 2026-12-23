@@ -88,7 +88,7 @@ struct HelmView: View {
 
     private var clusterBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "point.3.connected.trianglepath.dotted")
+            Image(systemName: AppModel.Section.kubernetes.symbol)
                 .foregroundStyle(Color.cyan.gradient)
             Text("Klaster")
                 .font(.caption)
@@ -140,14 +140,14 @@ struct HelmView: View {
     private var releasesTab: some View {
         if store.targetCluster == nil {
             EmptyStateView(
-                symbol: "point.3.connected.trianglepath.dotted",
+                symbol: AppModel.Section.helm.symbol,
                 title: String(localized: "Nie wybrano klastra"),
                 message: String(localized: "Wybierz klaster powyżej albo utwórz nowy w sekcji Kubernetes."),
                 tint: .cyan
             )
         } else if store.releases.isEmpty {
             EmptyStateView(
-                symbol: "shippingbox",
+                symbol: AppModel.Section.helm.symbol,
                 title: String(localized: "Brak wdrożeń"),
                 message: String(localized: "Znajdź chart w zakładce Charty i zainstaluj go w tym klastrze."),
                 actionTitle: String(localized: "Przejdź do chartów"),
@@ -361,7 +361,7 @@ struct HelmView: View {
 
     private var helmMissingState: some View {
         EmptyStateView(
-            symbol: "shippingbox",
+            symbol: AppModel.Section.helm.symbol,
             title: String(localized: "Nie znaleziono narzędzia helm"),
             message: String(localized: "Zarządzanie wdrożeniami wymaga zainstalowanego klienta Helm. Zainstaluj go poleceniem „brew install helm”, a następnie odśwież tę sekcję."),
             actionTitle: String(localized: "Kopiuj polecenie instalacji"),

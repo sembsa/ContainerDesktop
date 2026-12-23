@@ -4,6 +4,7 @@ import Observation
 @MainActor @Observable
 final class VolumeStore {
     var items: [VolumeInfo] = []
+    private(set) var disks: [VolumeInfo.ID: VolumeDisk] = [:]
     var isLoading = false
     var error: CLIError?
 
@@ -15,6 +16,10 @@ final class VolumeStore {
         do {
             items = try await cli.json(["volume", "ls"], as: [VolumeInfo].self)
             error = nil
+            let sources = items.compactMap { item in item.configuration.source.map { (item.id, $0) } }
+            disks = await Task.detached {
+                Dictionary(uniqueKeysWithValues: sources.map { ($0.0, VolumeDisk.read($0.1)) })
+            }.value
         } catch let cliError as CLIError {
             error = cliError
         } catch {

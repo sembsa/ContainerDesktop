@@ -154,8 +154,11 @@ struct ImagesView: View {
             }
             Button("Anuluj", role: .cancel) {}
         case .prune:
-            Button("Usuń nieużywane", role: .destructive) {
-                Task { await perform { try await store.prune() } }
+            Button("Usuń obrazy bez tagu", role: .destructive) {
+                Task { await perform { try await store.prune(all: false) } }
+            }
+            Button("Usuń wszystkie nieużywane", role: .destructive) {
+                Task { await perform { try await store.prune(all: true) } }
             }
             Button("Anuluj", role: .cancel) {}
         }
@@ -165,7 +168,7 @@ struct ImagesView: View {
     private func confirmationMessage(_ item: ImageConfirmation) -> some View {
         switch item {
         case .remove(let image): Text("Obraz \(image.reference) zostanie usunięty.")
-        case .prune: Text("Usunięte zostaną wszystkie nieużywane obrazy.")
+        case .prune: Text("Obrazy bez tagu to pozostałości po ponownym budowaniu. „Wszystkie nieużywane” usuwa każdy obraz, z którego nie korzysta żaden kontener — także migawki kontenerów.")
         }
     }
 

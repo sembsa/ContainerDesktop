@@ -74,7 +74,7 @@ Logi z kolorowaniem poziomów i pełny terminal w środku kontenera:
 
 ### Zaprojektowana pod macOS 26
 - Akcenty Liquid Glass, kolorowy sidebar w stylu Ustawień systemowych, stany przejściowe wszędzie („Zatrzymywanie… (zatrzymuję kontenery)"), pomocne puste stany i ikonki (i) z objaśnieniami w całej aplikacji
-- **Ikona w pasku menu**: status usługi, działające kontenery z zatrzymywaniem jednym kliknięciem, „zatrzymaj wszystkie", skok do dowolnej sekcji
+- **Ikona w pasku menu**: status usługi, zużycie CPU i RAM, działające kontenery z zatrzymywaniem i zatrzymane z uruchamianiem jednym kliknięciem, działające maszyny wirtualne, „zatrzymaj wszystkie"
 - Lokalizacja **polska, angielska i chińska uproszczona (简体中文)** — zgodnie z językiem systemu, z przełącznikiem języka w Ustawieniach aplikacji (System / English / 中文 / Polski). Systemy ustawione na dowolny inny język startują po **angielsku**.
 - **Automatyczne aktualizacje** przez [Sparkle](https://sparkle-project.org): *Sprawdź aktualizacje…* w menu aplikacji i w pasku menu, z kanałem appcast podpisanym kluczem EdDSA, serwowanym z GitHub Pages
 

@@ -15,6 +15,8 @@ final class ContainerSnapshotsLiveTests: XCTestCase {
     }
 
     override func tearDown() async throws {
+        // Runs even after setUp skipped, and must not touch a parallel live run.
+        guard ProcessInfo.processInfo.environment["CD_LIVE"] == "1" else { return }
         _ = try? await cli.run(["rm", "--force", id])
         for reference in references { _ = try? await cli.run(["image", "rm", reference]) }
     }

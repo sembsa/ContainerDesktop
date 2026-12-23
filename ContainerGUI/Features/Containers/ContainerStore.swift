@@ -120,7 +120,9 @@ final class ContainerStore {
         // Only containers with a computed percentage take part: the first sample
         // after a container appears has no delta to measure against, and
         // recording a zero for it would draw a dip that never happened.
-        usageHistory.record(updated.compactMapValues(\.cpuPercent))
+        // `stats` also reports cluster nodes, which `items` leaves out.
+        let listed = Set(items.map(\.id))
+        usageHistory.record(updated.filter { listed.contains($0.key) }.compactMapValues(\.cpuPercent))
     }
 
     /// Hands the current state to the desktop widget.

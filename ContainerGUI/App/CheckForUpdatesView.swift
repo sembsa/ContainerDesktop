@@ -20,7 +20,7 @@ struct CheckForUpdatesView: View {
     @ObservedObject private var viewModel: CheckForUpdatesViewModel
     private let updater: SPUUpdater
     /// The app menu wants plain text, as macOS menus do; the menu-bar popover
-    /// wants an icon like every other row in it.
+    /// wants just the icon.
     private let systemImage: String?
 
     init(updater: SPUUpdater, systemImage: String? = nil) {
@@ -32,15 +32,9 @@ struct CheckForUpdatesView: View {
     @ViewBuilder
     var body: some View {
         if let systemImage {
-            // Same row treatment as everything else in the popover, hover
-            // highlight included.
-            Button {
+            IconButton(symbol: systemImage, description: String(localized: "Sprawdź aktualizacje…"), size: .large) {
                 updater.checkForUpdates()
-            } label: {
-                Label("Sprawdź aktualizacje…", systemImage: systemImage)
-                    .menuBarRow()
             }
-            .buttonStyle(.plain)
             .disabled(!viewModel.canCheckForUpdates)
         } else {
             Button("Sprawdź aktualizacje…") {

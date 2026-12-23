@@ -33,7 +33,18 @@ enum KubeconfigManager {
             [K8sCommands.plugin(), "write-config", "--name", cluster, "--kubeconfig", path],
             timeout: .seconds(60)
         )
+        restrictPermissions()
         return ClusterKubeconfig(cluster: cluster, kubeconfigPath: path)
+    }
+
+    /// These files hold cluster-admin credentials, and CLIs before 1.8 write them
+    /// world-readable. Covers files left by older versions of the app too.
+    static func restrictPermissions(in directory: URL = directory) {
+        let fm = FileManager.default
+        try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        for name in (try? fm.contentsOfDirectory(atPath: directory.path)) ?? [] where name.hasSuffix(".yaml") {
+            try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: directory.appending(path: name).path)
+        }
     }
 
     static func removeKubeconfig(for cluster: String) {

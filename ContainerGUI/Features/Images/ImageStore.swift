@@ -30,8 +30,9 @@ final class ImageStore {
         await refresh()
     }
 
-    func prune() async throws {
-        try await cli.run(["image", "prune"])
+    /// Untagged images only, unless `all`: then every image no container uses.
+    func prune(all: Bool) async throws {
+        try await cli.run(["image", "prune"] + (all ? ["--all"] : []))
         await refresh()
     }
 

@@ -84,6 +84,7 @@ final class AppModel {
     func bootstrap() async {
         binaryFound = BinaryResolver.resolve() != nil
         guard binaryFound else { return }
+        KubeconfigManager.restrictPermissions()
         system.refreshRosetta()
         system.refreshAutostart()
         system.refreshContainerAutostart()

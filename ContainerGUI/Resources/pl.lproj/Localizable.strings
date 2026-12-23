@@ -13,7 +13,6 @@
 "Zatrzymaj" = "Zatrzymaj";
 "Uruchom" = "Uruchom";
 "Działające kontenery: %lld" = "Działające kontenery: %lld";
-"Otwórz okno główne" = "Otwórz okno główne";
 "Odśwież" = "Odśwież";
 "Zakończ" = "Zakończ";
 "Usługa działa" = "Usługa działa";
@@ -243,7 +242,6 @@
 "Usunąć nieużywane obrazy?" = "Usunąć nieużywane obrazy?";
 "Usuń nieużywane" = "Usuń nieużywane";
 "Obraz %@ zostanie usunięty." = "Obraz %@ zostanie usunięty.";
-"Usunięte zostaną wszystkie nieużywane obrazy." = "Usunięte zostaną wszystkie nieużywane obrazy.";
 
 /* Features/Images/ImageDetailSheet.swift */
 "Szczegóły obrazu…" = "Szczegóły obrazu…";
@@ -420,7 +418,6 @@
 /* Terminal/EmbeddedTerminalView.swift — klucz „Nie znaleziono narzędzia container” wspólny z OnboardingView */
 
 /* App/MenuBarContent.swift — rozszerzone menu */
-"Przejdź do" = "Przejdź do";
 "Ustawienia…" = "Ustawienia…";
 "Zatrzymaj wszystkie" = "Zatrzymaj wszystkie";
 "Zatrzymaj kontener" = "Zatrzymaj kontener";
@@ -1042,7 +1039,6 @@
 "Najpierw zatrzymaj maszynę." = "Najpierw zatrzymaj maszynę.";
 "Agent gościa nie odpowiada." = "Agent gościa nie odpowiada.";
 "Wirtualne maszyny" = "Wirtualne maszyny";
-"Nowość" = "Nowość";
 "Sklonuj maszynę" = "Sklonuj maszynę";
 "Sklonuj" = "Sklonuj";
 "Klon dostaje cienki dysk nałożony na dysk maszyny „%@” — powstaje w sekundę i zajmuje tylko to, co zmieni. Oryginał staje się jego bazą i nie da się go już uruchomić." = "Klon dostaje cienki dysk nałożony na dysk maszyny „%@” — powstaje w sekundę i zajmuje tylko to, co zmieni. Oryginał staje się jego bazą i nie da się go już uruchomić.";
@@ -1191,3 +1187,26 @@
 "Claude Code i inni agenci mogą sterować aplikacją — kontenerami, obrazami, siecią — oraz maszynami, na które pozwolisz. Ustawienia → Agenci AI." = "Claude Code i inni agenci mogą sterować aplikacją — kontenerami, obrazami, siecią — oraz maszynami, na które pozwolisz. Ustawienia → Agenci AI.";
 "Ustawienia w zakładkach" = "Ustawienia w zakładkach";
 "Ustawienia urosły, więc dostały zakładki." = "Ustawienia urosły, więc dostały zakładki.";
+
+/* 0.21.0 */
+"Usuń obrazy bez tagu" = "Usuń obrazy bez tagu";
+"Usuń wszystkie nieużywane" = "Usuń wszystkie nieużywane";
+"Obrazy bez tagu to pozostałości po ponownym budowaniu. „Wszystkie nieużywane” usuwa każdy obraz, z którego nie korzysta żaden kontener — także migawki kontenerów." = "Obrazy bez tagu to pozostałości po ponownym budowaniu. „Wszystkie nieużywane” usuwa każdy obraz, z którego nie korzysta żaden kontener — także migawki kontenerów.";
+"Zajęte" = "Zajęte";
+"Limit" = "Limit";
+"bez journalingu" = "bez journalingu";
+"Ten wolumen nie ma dziennika ext4, więc nagłe wyłączenie może uszkodzić jego system plików. Container 1.8 i nowsze domyślnie dodają dziennik do nowych wolumenów." = "Ten wolumen nie ma dziennika ext4, więc nagłe wyłączenie może uszkodzić jego system plików. Container 1.8 i nowsze domyślnie dodają dziennik do nowych wolumenów.";
+"Zatrzymaj wszystkie kontenery" = "Zatrzymaj wszystkie kontenery";
+"Zatrzymaj usługę" = "Zatrzymaj usługę";
+"Zatrzymane (%lld)" = "Zatrzymane (%lld)";
+"Otwórz okno" = "Otwórz okno";
+
+/* What's new in 0.21.0 */
+"Nowy widget w pasku menu" = "Nowy widget w pasku menu";
+"Zużycie CPU i RAM, działające i zatrzymane kontenery oraz uruchomione maszyny wirtualne w jednym miejscu. Zatrzymany kontener uruchomisz stąd jednym kliknięciem, a okienko chowa się, gdy klikniesz poza nim." = "Zużycie CPU i RAM, działające i zatrzymane kontenery oraz uruchomione maszyny wirtualne w jednym miejscu. Zatrzymany kontener uruchomisz stąd jednym kliknięciem, a okienko chowa się, gdy klikniesz poza nim.";
+"Zgodność z container 1.8" = "Zgodność z container 1.8";
+"Sprawdzone z container 1.8: budowanie obrazów, Compose, migawki, maszyny i klastry Kubernetes. Pliki kubeconfig klastrów może teraz czytać tylko Twoje konto." = "Sprawdzone z container 1.8: budowanie obrazów, Compose, migawki, maszyny i klastry Kubernetes. Pliki kubeconfig klastrów może teraz czytać tylko Twoje konto.";
+"Wolumeny: zajęte miejsce i dziennik" = "Wolumeny: zajęte miejsce i dziennik";
+"Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie." = "Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie.";
+"Dwa sposoby czyszczenia obrazów" = "Dwa sposoby czyszczenia obrazów";
+"Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym." = "Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym.";

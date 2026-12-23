@@ -13,7 +13,6 @@
 "Zatrzymaj" = "Stop";
 "Uruchom" = "Start";
 "Działające kontenery: %lld" = "Running containers: %lld";
-"Otwórz okno główne" = "Open main window";
 "Odśwież" = "Refresh";
 "Zakończ" = "Quit";
 "Usługa działa" = "Service is running";
@@ -243,7 +242,6 @@
 "Usunąć nieużywane obrazy?" = "Remove unused images?";
 "Usuń nieużywane" = "Remove unused";
 "Obraz %@ zostanie usunięty." = "Image %@ will be removed.";
-"Usunięte zostaną wszystkie nieużywane obrazy." = "All unused images will be removed.";
 
 /* Features/Images/ImageDetailSheet.swift */
 "Szczegóły obrazu…" = "Image details…";
@@ -420,7 +418,6 @@
 /* Terminal/EmbeddedTerminalView.swift — key “Nie znaleziono narzędzia container” shared with OnboardingView */
 
 /* App/MenuBarContent.swift — extended menu */
-"Przejdź do" = "Go to";
 "Ustawienia…" = "Settings…";
 "Zatrzymaj wszystkie" = "Stop all";
 "Zatrzymaj kontener" = "Stop container";
@@ -1042,7 +1039,6 @@
 "Najpierw zatrzymaj maszynę." = "Stop the machine first.";
 "Agent gościa nie odpowiada." = "The guest agent is not responding.";
 "Wirtualne maszyny" = "Virtual Machines";
-"Nowość" = "New";
 "Sklonuj maszynę" = "Clone Machine";
 "Sklonuj" = "Clone";
 "Klon dostaje cienki dysk nałożony na dysk maszyny „%@” — powstaje w sekundę i zajmuje tylko to, co zmieni. Oryginał staje się jego bazą i nie da się go już uruchomić." = "The clone gets a thin disk layered on the disk of “%@” — it is created in a second and takes up only what it changes. The original becomes its base and can no longer be started.";
@@ -1191,3 +1187,26 @@
 "Claude Code i inni agenci mogą sterować aplikacją — kontenerami, obrazami, siecią — oraz maszynami, na które pozwolisz. Ustawienia → Agenci AI." = "Claude Code and other agents can drive the app — containers, images, networks — and the machines you allow. Settings → AI Agents.";
 "Ustawienia w zakładkach" = "Settings in Tabs";
 "Ustawienia urosły, więc dostały zakładki." = "Settings grew, so they got tabs.";
+
+/* 0.21.0 */
+"Usuń obrazy bez tagu" = "Remove untagged images";
+"Usuń wszystkie nieużywane" = "Remove all unused";
+"Obrazy bez tagu to pozostałości po ponownym budowaniu. „Wszystkie nieużywane” usuwa każdy obraz, z którego nie korzysta żaden kontener — także migawki kontenerów." = "Untagged images are leftovers from rebuilding. “Remove all unused” deletes every image no container uses — container snapshots included.";
+"Zajęte" = "Used";
+"Limit" = "Limit";
+"bez journalingu" = "no journal";
+"Ten wolumen nie ma dziennika ext4, więc nagłe wyłączenie może uszkodzić jego system plików. Container 1.8 i nowsze domyślnie dodają dziennik do nowych wolumenów." = "This volume has no ext4 journal, so a sudden shutdown can damage its file system. Container 1.8 and later add a journal to new volumes by default.";
+"Zatrzymaj wszystkie kontenery" = "Stop all containers";
+"Zatrzymaj usługę" = "Stop the service";
+"Zatrzymane (%lld)" = "Stopped (%lld)";
+"Otwórz okno" = "Open window";
+
+/* What's new in 0.21.0 */
+"Nowy widget w pasku menu" = "New Menu Bar Popover";
+"Zużycie CPU i RAM, działające i zatrzymane kontenery oraz uruchomione maszyny wirtualne w jednym miejscu. Zatrzymany kontener uruchomisz stąd jednym kliknięciem, a okienko chowa się, gdy klikniesz poza nim." = "CPU and memory use, running and stopped containers, and running virtual machines in one place. Start a stopped container with one click; the popover closes when you click outside it.";
+"Zgodność z container 1.8" = "Works with container 1.8";
+"Sprawdzone z container 1.8: budowanie obrazów, Compose, migawki, maszyny i klastry Kubernetes. Pliki kubeconfig klastrów może teraz czytać tylko Twoje konto." = "Checked with container 1.8: image builds, Compose, snapshots, machines and Kubernetes clusters. Cluster kubeconfig files are now readable only by your account.";
+"Wolumeny: zajęte miejsce i dziennik" = "Volumes: Space Used and Journaling";
+"Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie." = "The list shows how much disk space a volume really takes and its limit, and marks older volumes without an ext4 journal, which cope worse with a sudden shutdown.";
+"Dwa sposoby czyszczenia obrazów" = "Two Ways to Clean Up Images";
+"Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym." = "Remove only untagged images, or every unused one. The second option also deletes container snapshots, and says so first.";

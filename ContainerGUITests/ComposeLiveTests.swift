@@ -16,6 +16,8 @@ final class ComposeLiveTests: XCTestCase {
     }
 
     override func tearDown() async throws {
+        // Runs even after setUp skipped, and must not touch a parallel live run.
+        guard ProcessInfo.processInfo.environment["CD_LIVE"] == "1" else { return }
         for name in ["\(project)-db", "\(project)-app"] {
             _ = try? await ContainerCLI.shared.run(["rm", "--force", name])
         }
