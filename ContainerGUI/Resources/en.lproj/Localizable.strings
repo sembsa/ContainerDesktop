@@ -1047,13 +1047,8 @@
 "Sklonuj…" = "Clone…";
 "Pokaż w Finderze" = "Show in Finder";
 "%@ (klon)" = "%@ (clone)";
-"Windows i Linux w pełnej maszynie wirtualnej, którą możesz oddać agentowi AI." = "Windows and Linux in a full virtual machine you can hand over to an AI agent.";
-"Pełny system" = "A full system";
-"Prawdziwy Windows 11 na ARM, z własnym pulpitem, siecią i dyskiem." = "Real Windows 11 on ARM, with its own desktop, network and disk.";
 "Podgląd na żywo" = "Live preview";
-"Ekran maszyny w oknie aplikacji — z myszą i klawiaturą." = "The machine's screen in an app window — with mouse and keyboard.";
 "Migawki" = "Snapshots";
-"Zapisz stan przed eksperymentem i wróć do niego jednym kliknięciem." = "Save the state before an experiment and go back to it in one click.";
 "Utwórz maszynę Windows…" = "Create Windows Machine…";
 "Wymaga QEMU — zainstaluj je poleceniem brew install qemu." = "Requires QEMU — install it with brew install qemu.";
 "Nowa migawka" = "New Snapshot";
@@ -1210,3 +1205,16 @@
 "Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie." = "The list shows how much disk space a volume really takes and its limit, and marks older volumes without an ext4 journal, which cope worse with a sudden shutdown.";
 "Dwa sposoby czyszczenia obrazów" = "Two Ways to Clean Up Images";
 "Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym." = "Remove only untagged images, or every unused one. The second option also deletes container snapshots, and says so first.";
+
+/* 0.22.0 */
+"Zatrzymany" = "Stopped";
+"Brak wirtualnych maszyn" = "No virtual machines";
+"Pełny Windows 11 albo Ubuntu z własnym pulpitem, podglądem na żywo i migawkami. Maszynę możesz też oddać agentowi AI." = "Full Windows 11 or Ubuntu with its own desktop, a live preview and snapshots. You can also hand the machine over to an AI agent.";
+
+/* What's new in 0.22.0 */
+"Spokojniejsza lista kontenerów" = "A Calmer Container List";
+"Stan kontenera jest teraz w Twoim języku, architekturę widać tylko wtedy, gdy różni się od Maca, a kosz robi się czerwony dopiero pod kursorem. Projekty Compose nie mają już ramki w ramce." = "Container state is now shown in your language, the architecture appears only when it differs from your Mac's, and the bin turns red only under the pointer. Compose projects no longer put a box inside a box.";
+"Redukuj ruch" = "Reduce Motion";
+"Gdy w Ustawieniach systemowych włączysz „Redukuj ruch”, aplikacja przestaje animować swoje okna i widget w pasku menu." = "When Reduce Motion is on in System Settings, the app stops animating its windows and the menu bar popover.";
+"Mniejszy widget, gdy nic nie działa" = "A Smaller Popover When Nothing Is Running";
+"Zamiast pustego wykresu widget w pasku menu pokazuje wtedy tylko liczbę kontenerów." = "Instead of an empty chart, the menu bar popover then shows only the container counts.";

@@ -32,6 +32,12 @@ final class JSONDecodingTests: XCTestCase {
     /// inspect, merged with the runtime defaults. Captured from a live container
     /// started with `--read-only --read-only-path /etc --masked-path /proc/kcore
     /// --masked-path /sys/firmware`.
+    func testStateLabelKeepsUnfamiliarStatesAsReported() {
+        XCTAssertEqual(ContainerInfo.stateLabel("RUNNING"), ContainerInfo.stateLabel("running"))
+        XCTAssertNotEqual(ContainerInfo.stateLabel("stopped"), "stopped")
+        XCTAssertEqual(ContainerInfo.stateLabel("paused"), "paused")
+    }
+
     func testDecodeHardeningPaths() throws {
         let containers = try decoder.decode([ContainerInfo].self, from: fixture("container-inspect-hardening"))
         let configuration = try XCTUnwrap(containers.first?.configuration)

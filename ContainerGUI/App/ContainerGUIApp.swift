@@ -36,6 +36,7 @@ struct ContainerGUIApp: App {
         Window("Container Desktop", id: "main") {
             RootView()
                 .environment(model)
+                .respectsReduceMotion()
                 .frame(minWidth: 940, minHeight: 580)
                 .task { await checkForUpdatesOnLaunch() }
         }
@@ -69,7 +70,7 @@ struct ContainerGUIApp: App {
 
         // One window per virtual machine; opening it again focuses the existing one.
         WindowGroup("Podgląd maszyny", id: VMPreviewWindow.windowID, for: String.self) { $vmID in
-            if let vmID { VMPreviewWindow(vmID: vmID) }
+            if let vmID { VMPreviewWindow(vmID: vmID).respectsReduceMotion() }
         }
         .defaultSize(width: 1024, height: 700)
         .commandsRemoved()
@@ -77,6 +78,7 @@ struct ContainerGUIApp: App {
         MenuBarExtra {
             MenuBarContent(updater: updaterController.updater)
                 .environment(model)
+                .respectsReduceMotion()
         } label: {
             let iconName: String = {
                 switch model.system.serviceState {

@@ -105,13 +105,13 @@ struct SystemView: View {
             busy: store.serviceState.isTransitioning
         ) {
             if !store.serviceState.isTransitioning {
-                Button(store.serviceState.isRunning ? "Zatrzymaj" : "Uruchom") {
-                    Task {
-                        if store.serviceState.isRunning { await model.stopService() }
-                        else { await model.startService() }
-                    }
+                if store.serviceState.isRunning {
+                    Button("Zatrzymaj") { Task { await model.stopService() } }
+                        .buttonStyle(.glass)
+                } else {
+                    Button("Uruchom") { Task { await model.startService() } }
+                        .buttonStyle(.glassProminent)
                 }
-                .buttonStyle(.glassProminent)
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: store.serviceState)

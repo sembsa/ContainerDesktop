@@ -157,7 +157,7 @@ struct ContainerCard: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(Text(String(format: String(localized: "Kontener %@, stan %@"), container.id, container.state)))
+        .accessibilityLabel(Text(String(format: String(localized: "Kontener %@, stan %@"), container.id, container.stateLabel)))
     }
 
     // MARK: Pieces
@@ -202,7 +202,7 @@ struct ContainerCard: View {
     }
 
     private var statePill: some View {
-        Text(container.state)
+        Text(container.stateLabel)
             .font(.caption.weight(.medium))
             .padding(.horizontal, 6)
             .padding(.vertical, 1)
@@ -250,10 +250,10 @@ struct ContainerCard: View {
                     act { try await store.start(container) }
                 }
             }
-            // Tinted because it is the one button here that cannot be undone,
-            // sitting where a slightly missed click at "stop" would land. What
-            // makes it safe is the confirmation dialog it opens, not its colour.
-            CardButton(symbol: "trash", help: String(localized: "Usuń"), tint: .red) {
+            // Red only under the pointer: it cannot be undone, but a red bin on
+            // every row reads as an alarm. The confirmation dialog is what
+            // makes it safe.
+            CardButton(symbol: "trash", help: String(localized: "Usuń"), tint: .red, tintsOnHover: true) {
                 onRemove(container)
             }
             Menu {
@@ -300,8 +300,9 @@ struct ContainerCard: View {
         if let ip = container.primaryIPv4Address {
             result.append(Chip(id: "ip", text: ip, symbol: "point.topleft.down.to.point.bottomright.curvepath", url: nil, help: String(localized: "Adres IP kontenera")))
         }
-        if let arch = container.architecture {
-            let rosetta = container.configuration.rosetta == true
+        let rosetta = container.configuration.rosetta == true
+        // Every Mac this runs on is arm64, so only a foreign architecture is news.
+        if let arch = container.architecture, rosetta || arch != "arm64" {
             result.append(Chip(
                 id: "arch",
                 text: rosetta ? "\(arch) + Rosetta" : arch,
@@ -401,7 +402,7 @@ struct ComposeProjectCard: View {
     private var isExpanded: Bool { !store.collapsedProjects.contains(project) }
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 5) {
             header
             if isExpanded {
                 ForEach(containers) { container in
@@ -416,10 +417,7 @@ struct ComposeProjectCard: View {
                 }
             }
         }
-        .padding(.vertical, 8)
-        .padding(.horizontal, 8)
-        .background(RoundedRectangle(cornerRadius: Radius.panel).fill(.quaternary.opacity(0.22)))
-        .overlay(RoundedRectangle(cornerRadius: Radius.panel).strokeBorder(Color.cyan.opacity(0.18), lineWidth: 1))
+        .padding(.vertical, 6)
         .animation(.smooth(duration: 0.22), value: isExpanded)
     }
 
@@ -481,7 +479,7 @@ struct ComposeProjectCard: View {
                     }
                 }
             }
-            CardButton(symbol: "trash", help: String(localized: "Usuń projekt"), tint: .red) {
+            CardButton(symbol: "trash", help: String(localized: "Usuń projekt"), tint: .red, tintsOnHover: true) {
                 onRemoveProject(project, containers)
             }
             Menu {
@@ -496,7 +494,7 @@ struct ComposeProjectCard: View {
             .menuIndicator(.hidden)
             .frame(width: 26)
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, 10)
     }
 }
 
@@ -549,6 +547,7 @@ struct CardButton: View {
     let symbol: String
     let help: String
     var tint: Color = .primary
+    var tintsOnHover = false
     let action: () -> Void
 
     @State private var isHovering = false
@@ -557,7 +556,7 @@ struct CardButton: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(tint)
+                .foregroundStyle(tintsOnHover && !isHovering ? .primary : tint)
                 .frame(width: 26, height: 22)
                 .background(
                     RoundedRectangle(cornerRadius: Radius.chip)

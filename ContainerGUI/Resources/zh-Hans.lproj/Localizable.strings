@@ -1047,13 +1047,8 @@
 "Sklonuj…" = "克隆…";
 "Pokaż w Finderze" = "在访达中显示";
 "%@ (klon)" = "%@(克隆)";
-"Windows i Linux w pełnej maszynie wirtualnej, którą możesz oddać agentowi AI." = "在完整的虚拟机中运行 Windows 和 Linux,并可交给 AI 代理使用。";
-"Pełny system" = "完整系统";
-"Prawdziwy Windows 11 na ARM, z własnym pulpitem, siecią i dyskiem." = "真正的 ARM 版 Windows 11,拥有自己的桌面、网络和磁盘。";
 "Podgląd na żywo" = "实时预览";
-"Ekran maszyny w oknie aplikacji — z myszą i klawiaturą." = "在应用窗口中显示虚拟机屏幕——支持鼠标和键盘。";
 "Migawki" = "快照";
-"Zapisz stan przed eksperymentem i wróć do niego jednym kliknięciem." = "在实验前保存状态,一键即可恢复。";
 "Utwórz maszynę Windows…" = "创建 Windows 虚拟机…";
 "Wymaga QEMU — zainstaluj je poleceniem brew install qemu." = "需要 QEMU——请使用 brew install qemu 安装。";
 "Nowa migawka" = "新建快照";
@@ -1210,3 +1205,16 @@
 "Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie." = "列表会显示卷实际占用的磁盘空间及其上限，并标记没有 ext4 日志的旧卷，这类卷更难承受突然断电。";
 "Dwa sposoby czyszczenia obrazów" = "两种镜像清理方式";
 "Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym." = "可以只删除无标签的镜像，也可以删除所有未使用的镜像。后者还会删除容器快照，并会事先提醒。";
+
+/* 0.22.0 */
+"Zatrzymany" = "已停止";
+"Brak wirtualnych maszyn" = "没有虚拟机";
+"Pełny Windows 11 albo Ubuntu z własnym pulpitem, podglądem na żywo i migawkami. Maszynę możesz też oddać agentowi AI." = "完整的 Windows 11 或 Ubuntu，带有自己的桌面、实时预览和快照。你也可以把虚拟机交给 AI 代理使用。";
+
+/* What's new in 0.22.0 */
+"Spokojniejsza lista kontenerów" = "更简洁的容器列表";
+"Stan kontenera jest teraz w Twoim języku, architekturę widać tylko wtedy, gdy różni się od Maca, a kosz robi się czerwony dopiero pod kursorem. Projekty Compose nie mają już ramki w ramce." = "容器状态现在以你的语言显示；仅当架构与你的 Mac 不同时才会标出；垃圾桶图标只有在指针悬停时才变红。Compose 项目也不再框中套框。";
+"Redukuj ruch" = "减弱动态效果";
+"Gdy w Ustawieniach systemowych włączysz „Redukuj ruch”, aplikacja przestaje animować swoje okna i widget w pasku menu." = "在系统设置中开启“减弱动态效果”后，应用将不再为其窗口和菜单栏弹窗播放动画。";
+"Mniejszy widget, gdy nic nie działa" = "无容器运行时弹窗更小";
+"Zamiast pustego wykresu widget w pasku menu pokazuje wtedy tylko liczbę kontenerów." = "此时菜单栏弹窗不再显示空白图表，只显示容器数量。";

@@ -1,13 +1,12 @@
 import SwiftUI
 
 /// Reusable empty-state placeholder for list sections.
-struct EmptyStateView: View {
+struct EmptyStateView<Actions: View>: View {
     let symbol: String
     let title: String
     var message: String? = nil
-    var actionTitle: String? = nil
-    var action: (() -> Void)? = nil
     var tint: Color = .secondary
+    @ViewBuilder var actions: Actions
 
     var body: some View {
         VStack(spacing: 12) {
@@ -24,14 +23,27 @@ struct EmptyStateView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 360)
             }
-            if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .buttonStyle(.glassProminent)
-                    .padding(.top, 4)
-            }
+            actions
+                .buttonStyle(.glassProminent)
+                .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(40)
+    }
+}
+
+extension EmptyStateView where Actions == Button<Text>? {
+    init(
+        symbol: String,
+        title: String,
+        message: String? = nil,
+        actionTitle: String? = nil,
+        action: (() -> Void)? = nil,
+        tint: Color = .secondary
+    ) {
+        self.init(symbol: symbol, title: title, message: message, tint: tint) {
+            if let actionTitle, let action { Button(actionTitle, action: action) }
+        }
     }
 }
 

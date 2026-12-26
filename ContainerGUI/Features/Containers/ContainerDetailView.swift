@@ -101,7 +101,7 @@ struct ContainerDetailView: View {
                     Text(container.imageReference)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text(container.state)
+                    Text(container.stateLabel)
                         .font(.caption2)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 1)
