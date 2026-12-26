@@ -272,7 +272,7 @@ struct ContainersView: View {
 
                 TableColumn("Stan") { row in
                     if let container = row.container {
-                        Text(container.state)
+                        Text(container.stateLabel)
                             .foregroundStyle(container.isRunning ? Color.green : Color.secondary)
                     }
                 }

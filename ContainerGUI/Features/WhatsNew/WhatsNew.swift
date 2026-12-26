@@ -37,6 +37,26 @@ enum WhatsNew {
 
     static let all: [Entry] = [
         Entry(
+            version: "0.22.0",
+            items: [
+                Item(
+                    symbol: "shippingbox",
+                    title: String(localized: "Spokojniejsza lista kontenerów"),
+                    detail: String(localized: "Stan kontenera jest teraz w Twoim języku, architekturę widać tylko wtedy, gdy różni się od Maca, a kosz robi się czerwony dopiero pod kursorem. Projekty Compose nie mają już ramki w ramce.")
+                ),
+                Item(
+                    symbol: "figure.walk.motion",
+                    title: String(localized: "Redukuj ruch"),
+                    detail: String(localized: "Gdy w Ustawieniach systemowych włączysz „Redukuj ruch”, aplikacja przestaje animować swoje okna i widget w pasku menu.")
+                ),
+                Item(
+                    symbol: "menubar.rectangle",
+                    title: String(localized: "Mniejszy widget, gdy nic nie działa"),
+                    detail: String(localized: "Zamiast pustego wykresu widget w pasku menu pokazuje wtedy tylko liczbę kontenerów.")
+                ),
+            ]
+        ),
+        Entry(
             version: "0.21.0",
             items: [
                 Item(

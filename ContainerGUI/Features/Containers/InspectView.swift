@@ -144,7 +144,7 @@ private struct OverviewCard: View {
                 .gridColumnAlignment(.trailing)
             HStack(spacing: 6) {
                 StatusDot(state: container.state)
-                Text(container.state)
+                Text(container.stateLabel)
                     .textSelection(.enabled)
             }
         }

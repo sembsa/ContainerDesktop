@@ -113,13 +113,15 @@ struct MenuBarContent: View {
 
     private var activityCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Sparkline(values: model.containers.usageHistory.total.normalised(), tint: .accentColor)
-                .frame(height: 34)
+            // With nothing running there is nothing to chart, only the counts.
+            if !running.isEmpty {
+                Sparkline(values: model.containers.usageHistory.total.normalised(), tint: .accentColor)
+                    .frame(height: 34)
 
-            HStack(alignment: .firstTextBaseline, spacing: 14) {
-                reading("cpu", String(localized: "CPU"), Format.cpu(model.containers.usageHistory.total.latest))
-                reading("memorychip", String(localized: "RAM"), Format.memory(totalMemoryBytes))
-                Spacer(minLength: 4)
+                HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    reading("cpu", String(localized: "CPU"), Format.cpu(model.containers.usageHistory.total.latest))
+                    reading("memorychip", String(localized: "RAM"), Format.memory(totalMemoryBytes))
+                }
             }
             // Its own line: beside the readings it wrapped onto two at this width.
             Text(countsText)
@@ -127,6 +129,7 @@ struct MenuBarContent: View {
                 .foregroundStyle(.secondary)
                 .fixedSize()
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Padding.card)
         .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: Radius.card))
     }

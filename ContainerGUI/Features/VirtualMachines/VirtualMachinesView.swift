@@ -337,81 +337,27 @@ struct VirtualMachineCard: View {
 struct VirtualMachinesEmptyState: View {
     let onCreate: () -> Void
     let onCreateLinux: () -> Void
-    private let tint = AppModel.Section.virtualMachines.tint
     private var qemuInstalled: Bool { FileManager.default.isExecutableFile(atPath: QEMULauncher.qemu) }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 22) {
-                Image(systemName: "pc")
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 72, height: 72)
-                    .background(tint.gradient, in: RoundedRectangle(cornerRadius: Radius.panel))
-                    .shadow(color: tint.opacity(0.35), radius: 12, y: 4)
-
-                VStack(spacing: 8) {
-                    HStack(spacing: 8) {
-                        Text("Wirtualne maszyny").font(.title2.weight(.semibold))
-                        Text("Beta")
-                            .font(.caption2.weight(.bold))
-                            .padding(.horizontal, 6).padding(.vertical, 2)
-                            .background(tint.opacity(0.2), in: Capsule())
-                            .foregroundStyle(tint)
-                    }
-                    Text("Windows i Linux w pełnej maszynie wirtualnej, którą możesz oddać agentowi AI.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: 420)
-                }
-
-                HStack(alignment: .top, spacing: 12) {
-                    feature("macwindow.and.cursorarrow", "Pełny system",
-                            "Prawdziwy Windows 11 na ARM, z własnym pulpitem, siecią i dyskiem.")
-                    feature("play.display", "Podgląd na żywo",
-                            "Ekran maszyny w oknie aplikacji — z myszą i klawiaturą.")
-                    feature("clock.arrow.circlepath", "Migawki",
-                            "Zapisz stan przed eksperymentem i wróć do niego jednym kliknięciem.")
-                }
-                .frame(maxWidth: 640)
-
-                VStack(spacing: 8) {
-                    HStack {
-                        Button("Utwórz maszynę Windows…", systemImage: "pc", action: onCreate)
-                            .buttonStyle(.glassProminent)
-                        Button("Utwórz maszynę Ubuntu…", systemImage: "desktopcomputer", action: onCreateLinux)
-                            .buttonStyle(.glass)
-                    }
-                    .controlSize(.large)
-                    .disabled(!qemuInstalled)
-                    if !qemuInstalled {
-                        Text("Wymaga QEMU — zainstaluj je poleceniem brew install qemu.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+        EmptyStateView(
+            symbol: "pc",
+            title: String(localized: "Brak wirtualnych maszyn"),
+            message: String(localized: "Pełny Windows 11 albo Ubuntu z własnym pulpitem, podglądem na żywo i migawkami. Maszynę możesz też oddać agentowi AI."),
+            tint: AppModel.Section.virtualMachines.tint
+        ) {
+            HStack {
+                Button("Utwórz maszynę Windows…", action: onCreate)
+                Button("Utwórz maszynę Ubuntu…", action: onCreateLinux)
+                    .buttonStyle(.glass)
             }
-            .padding(40)
-            .frame(maxWidth: .infinity)
+            .disabled(!qemuInstalled)
+            if !qemuInstalled {
+                Text("Wymaga QEMU — zainstaluj je poleceniem brew install qemu.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
-        .defaultScrollAnchor(.center, for: .alignment)
-    }
-
-    private func feature(_ symbol: String, _ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: symbol)
-                .font(.title3)
-                .foregroundStyle(tint.gradient)
-            Text(title).font(.headline)
-            Text(text)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Padding.card)
-        .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: Radius.card))
     }
 }
 

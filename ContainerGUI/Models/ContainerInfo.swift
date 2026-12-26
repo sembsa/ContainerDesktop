@@ -7,6 +7,7 @@ struct ContainerInfo: Codable, Identifiable, Sendable, Hashable {
     let status: Status?
 
     var state: String { status?.state ?? "stopped" }
+    var stateLabel: String { Self.stateLabel(state) }
     var isRunning: Bool { state.lowercased() == "running" }
     var imageReference: String { configuration.image.reference }
     var primaryIPv4: String? { status?.networks?.first?.ipv4Address }
@@ -15,6 +16,16 @@ struct ContainerInfo: Codable, Identifiable, Sendable, Hashable {
     /// which is noise anywhere the address is shown as an identifier.
     var primaryIPv4Address: String? {
         primaryIPv4.map { String($0.split(separator: "/").first ?? "") }
+    }
+
+    /// The CLI reports states in English; an unfamiliar one is shown as it came.
+    static func stateLabel(_ state: String) -> String {
+        switch state.lowercased() {
+        case "running": String(localized: "Działa")
+        case "stopped", "exited": String(localized: "Zatrzymany")
+        case "stopping": String(localized: "Zatrzymywanie…")
+        default: state
+        }
     }
 
     // MARK: - Grouping helpers

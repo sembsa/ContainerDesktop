@@ -162,7 +162,7 @@ struct KubernetesView: View {
     }
 
     private func nodeSummary(_ node: K8sNode) -> String {
-        [node.state, node.cpus.isEmpty ? nil : "\(node.cpus) CPU", node.memory]
+        [ContainerInfo.stateLabel(node.state), node.cpus.isEmpty ? nil : "\(node.cpus) CPU", node.memory]
             .compactMap { $0 }
             .filter { !$0.isEmpty }
             .joined(separator: " · ")

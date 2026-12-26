@@ -1047,13 +1047,8 @@
 "Sklonuj…" = "Sklonuj…";
 "Pokaż w Finderze" = "Pokaż w Finderze";
 "%@ (klon)" = "%@ (klon)";
-"Windows i Linux w pełnej maszynie wirtualnej, którą możesz oddać agentowi AI." = "Windows i Linux w pełnej maszynie wirtualnej, którą możesz oddać agentowi AI.";
-"Pełny system" = "Pełny system";
-"Prawdziwy Windows 11 na ARM, z własnym pulpitem, siecią i dyskiem." = "Prawdziwy Windows 11 na ARM, z własnym pulpitem, siecią i dyskiem.";
 "Podgląd na żywo" = "Podgląd na żywo";
-"Ekran maszyny w oknie aplikacji — z myszą i klawiaturą." = "Ekran maszyny w oknie aplikacji — z myszą i klawiaturą.";
 "Migawki" = "Migawki";
-"Zapisz stan przed eksperymentem i wróć do niego jednym kliknięciem." = "Zapisz stan przed eksperymentem i wróć do niego jednym kliknięciem.";
 "Utwórz maszynę Windows…" = "Utwórz maszynę Windows…";
 "Wymaga QEMU — zainstaluj je poleceniem brew install qemu." = "Wymaga QEMU — zainstaluj je poleceniem brew install qemu.";
 "Nowa migawka" = "Nowa migawka";
@@ -1210,3 +1205,16 @@
 "Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie." = "Lista pokazuje, ile miejsca wolumen naprawdę zajmuje na dysku i jaki ma limit, oraz oznacza starsze wolumeny bez dziennika ext4, które gorzej znoszą nagłe wyłączenie.";
 "Dwa sposoby czyszczenia obrazów" = "Dwa sposoby czyszczenia obrazów";
 "Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym." = "Osobno usuniesz same obrazy bez tagu, a osobno wszystkie nieużywane. Druga opcja usuwa także migawki kontenerów i uprzedza o tym.";
+
+/* 0.22.0 */
+"Zatrzymany" = "Zatrzymany";
+"Brak wirtualnych maszyn" = "Brak wirtualnych maszyn";
+"Pełny Windows 11 albo Ubuntu z własnym pulpitem, podglądem na żywo i migawkami. Maszynę możesz też oddać agentowi AI." = "Pełny Windows 11 albo Ubuntu z własnym pulpitem, podglądem na żywo i migawkami. Maszynę możesz też oddać agentowi AI.";
+
+/* What's new in 0.22.0 */
+"Spokojniejsza lista kontenerów" = "Spokojniejsza lista kontenerów";
+"Stan kontenera jest teraz w Twoim języku, architekturę widać tylko wtedy, gdy różni się od Maca, a kosz robi się czerwony dopiero pod kursorem. Projekty Compose nie mają już ramki w ramce." = "Stan kontenera jest teraz w Twoim języku, architekturę widać tylko wtedy, gdy różni się od Maca, a kosz robi się czerwony dopiero pod kursorem. Projekty Compose nie mają już ramki w ramce.";
+"Redukuj ruch" = "Redukuj ruch";
+"Gdy w Ustawieniach systemowych włączysz „Redukuj ruch”, aplikacja przestaje animować swoje okna i widget w pasku menu." = "Gdy w Ustawieniach systemowych włączysz „Redukuj ruch”, aplikacja przestaje animować swoje okna i widget w pasku menu.";
+"Mniejszy widget, gdy nic nie działa" = "Mniejszy widget, gdy nic nie działa";
+"Zamiast pustego wykresu widget w pasku menu pokazuje wtedy tylko liczbę kontenerów." = "Zamiast pustego wykresu widget w pasku menu pokazuje wtedy tylko liczbę kontenerów.";

@@ -318,6 +318,12 @@ which is harder to point at and worse to live with.
   A point size on an **`Image`** is a different question and still allowed —
   those 23 are sized to the layout around them, and moving them is a visual
   change rather than an accessibility fix.
+- **Reduce Motion is handled once per window** by `.respectsReduceMotion()` in
+  `ContainerGUIApp`; a new window needs it too. `transaction.animation = nil`
+  alone does nothing against `.animation(_:value:)` further down (measured:
+  every frame still drawn) — `disablesAnimations` is what stops it.
+- **CLI states go through `ContainerInfo.stateLabel`**, never `Text(x.state)`:
+  the CLI speaks English in every language.
 - `LocalizationTests` fails the build if the three `.strings` files drift apart,
   if `pl` stops being the identity mapping, if a key is defined twice with
   different text, or if a translation drops a `%@`.
